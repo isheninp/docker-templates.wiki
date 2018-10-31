@@ -9,3 +9,15 @@ add options -v cerbose -b blobs -F c format compressed
 docker-compose run db pg_dump -h db -U postgres -b -v art_production | gzip -9 > backup/art-production."$(date +%Y%m%d-%H%M%S)".sql.gz
 
 ### How to restore postgres db using docker
+
+gunzip -c backup/art-production.20181031-134754.sql.gz  > backup/art-production.sql
+
+docker-compose run db pqsl -h db -U postgres
+
+drop database art_production
+
+\q
+
+docker-compose run art bundle exec rails db:create
+
+docker-compose run db psql -h db -U postgres art_production <  backup/art_production.sql
