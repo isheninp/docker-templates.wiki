@@ -21,3 +21,8 @@ drop database art_production
 docker-compose run art bundle exec rails db:create
 
 docker-compose run db psql -h db -U postgres art_production <  backup/art_production.sql
+
+
+### access Mysql
+
+docker-compose run mysql mysql -h mysql -uroot -p123456 -P 3306 --protocol=tcp
