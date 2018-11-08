@@ -25,6 +25,7 @@ docker-compose run db psql -h db -U postgres art_production <  backup/art_produc
 ### Mysql grant access from network
 
 CREATE USER 'lab'@'%' IDENTIFIED BY 'passwd';
+
 GRANT ALL PRIVILEGES ON lab2.* TO 'lab'@'%';
 
 ### access Mysql
