@@ -12,7 +12,7 @@ docker-compose run db pg_dump -h db -U postgres -b -v art_production | gzip -9 >
 
 gunzip -c backup/art-production.20181031-134754.sql.gz  > backup/art-production.sql
 
-docker-compose run db pqsl -h db -U postgres
+docker-compose run db psql -h db -U postgres
 
 drop database art_production
 
