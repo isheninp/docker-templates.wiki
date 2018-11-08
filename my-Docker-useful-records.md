@@ -26,3 +26,6 @@ docker-compose run db psql -h db -U postgres art_production <  backup/art_produc
 ### access Mysql
 
 docker-compose run mysql mysql -h mysql -uroot -p123456 -P 3306 --protocol=tcp
+
+### Mysql restore from dump
+docker-compose run mysql mysql -h mysql -uroot -p123456 -P 3306 --protocol=tcp lab2 < backup/lab.sql
